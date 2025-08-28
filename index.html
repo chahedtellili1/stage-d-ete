@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduFinance Jeunes — Mini App</title>
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --card:#111827;        /* gray-900 */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --brand:#22c55e;       /* green-500 */
+      --brand-2:#06b6d4;     /* cyan-500 */
+      --danger:#ef4444;      /* red-500 */
+      --warn:#f59e0b;        /* amber-500 */
+      --ok:#10b981;          /* emerald-500 */
+      --radius:20px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,Apple Color Emoji,Segoe UI Emoji;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(34,197,94,.15), transparent 60%),
+                  radial-gradient(900px 500px at -10% 110%, rgba(6,182,212,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    header{
+      position:sticky; top:0; z-index:20; backdrop-filter: blur(10px);
+      background:rgba(15,23,42,.6);
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .wrap{max-width:1100px; margin-inline:auto; padding:16px;}
+    .hero{display:flex; align-items:center; gap:18px;}
+    .logo{width:44px; height:44px; display:grid; place-items:center; border-radius:14px; 
+      background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow); font-weight:800}
+    h1{font-size:1.4rem; margin:0}
+    .sub{color:var(--muted); font-size:.95rem}
+
+    /* Tabs */
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .tab{appearance:none; border:none; padding:10px 14px; color:var(--text); cursor:pointer; border-radius:999px;
+      background:rgba(148,163,184,.12); transition:.2s; font-weight:600}
+    .tab[aria-selected="true"], .tab:hover{background:linear-gradient(135deg, rgba(34,197,94,.25), rgba(6,182,212,.25));}
+
+    /* Layout */
+    main{padding:24px 16px}
+    section[hidden]{display:none !important}
+    .grid{display:grid; gap:16px}
+    @media(min-width:800px){ .grid{grid-template-columns:repeat(2,1fr)} }
+
+    /* Cards */
+    .card{background:rgba(17,24,39,.8); border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .card h3{margin:0 0 8px 0; font-size:1.15rem}
+    .badge{display:inline-flex; align-items:center; gap:6px; font-size:.82rem; padding:6px 10px; border-radius:999px;
+      background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.35); margin-bottom:8px}
+    .muted{color:var(--muted)}
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{appearance:none; border:none; padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:700;
+      background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#002; box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent; color:var(--text); border:1px dashed rgba(148,163,184,.35)}
+    .mini{font-size:.9rem}
+    details{margin-top:6px}
+
+    /* Quiz */
+    .q{margin:12px 0 16px; padding:12px; border-radius:12px; background:rgba(148,163,184,.08); border:1px solid rgba(148,163,184,.18)}
+    .q legend{font-weight:700}
+    .ans{display:grid; gap:8px; margin-top:10px}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-size:.85rem}
+    .pill.ok{background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.4)}
+    .pill.bad{background:rgba(239,68,68,.15); border:1px solid rgba(239,68,68,.4)}
+
+    /* Conseils */
+    .form{display:grid; gap:12px}
+    label{font-weight:600}
+    input[type=number], select{width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.35); background:#0b1220; color:var(--text)}
+    .tips{display:grid; gap:10px}
+    .tip{padding:12px; border-radius:14px; border:1px solid rgba(148,163,184,.2); background:rgba(6,182,212,.08)}
+
+    /* Footer */
+    footer{padding:20px; text-align:center; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div class="logo" aria-hidden="true">💸</div>
+      <div>
+        <h1>EduFinance Jeunes</h1>
+        <div class="sub">Cours simples, quiz interactif et conseils personnalisés pour comprendre le budget, l’épargne, le crédit et la cybersécurité.</div>
+        <nav class="tabs" role="tablist" aria-label="Sections de l’application">
+          <button class="tab" role="tab" aria-selected="true" data-tab="cours">Cours</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="conseils">Conseils personnalisés</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="avantages">Avantages</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- COURS -->
+    <section id="cours" role="tabpanel" aria-labelledby="tab-cours">
+      <div class="grid">
+        <article class="card">
+          <span class="badge">📊 Budget</span>
+          <h3>Poser les bases du budget</h3>
+          <p class="muted">Suivre ses revenus et ses dépenses, fixer des limites et prioriser l’essentiel.</p>
+          <ul>
+            <li>Règle 50/30/20 : besoins / envies / épargne.</li>
+            <li>Suivi hebdo : noter 3 catégories clés (transport, sorties, snacks).</li>
+            <li>Astuce : activer les notifications de solde pour éviter les surprises.</li>
+          </ul>
+          <details>
+            <summary>Exemple illustré</summary>
+            <p>Si tu reçois 200 TND/mois : 100 pour <b>besoins</b>, 60 pour <b>envies</b>, 40 pour <b>épargne</b>.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <span class="badge">🏦 Épargne</span>
+          <h3>Construire un coussin de sécurité</h3>
+          <p class="muted">Commencer petit mais régulièrement. L’important est l’habitude.</p>
+          <ul>
+            <li>Objectif de départ : 1 mois de dépenses, puis 3 mois.</li>
+            <li>Automatiser un virement dès la réception d’arge
